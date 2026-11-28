@@ -23,6 +23,29 @@ A hierarchical topology: the ISP router (firewall, NAT, DHCP) feeds a core Gigab
 
 Public address: one fixed IP (79.125.12.46) shared by all private hosts through NAT/PAT.
 
+The diagram above is our draw.io diagram from the design document, redrawn with English labels.
+
+### Addressing plan per device
+
+| Device | Fixed IP | Notes |
+| --- | --- | --- |
+| ISP box / router (pfSense) | 192.168.10.254 (LAN), 79.125.12.46 (WAN) | Default gateway of the network, NAT to the public IP |
+| Core switch (TL-SG1024D) | 192.168.10.10 | Management address |
+| Server zone switch | 192.168.10.11 | |
+| Wi-Fi zone switch (PoE+) | 192.168.20.10 | Powers the access points over Ethernet |
+| Workstation zone switch | 192.168.30.10 | Connects the 20 workstations |
+| Peripherals zone switch | 192.168.40.10 | Printers and video conferencing |
+| Wi-Fi access points 1 and 2 (EAP670) | 192.168.20.20, 192.168.20.21 | Main coworking area, meeting room |
+| Database server (MariaDB) | 192.168.10.1 | Port 3306, reachable only from the web server |
+| Web server (Apache + PHP) | 192.168.10.2 | HTTP 80, HTTPS 443 |
+| Mail server (Postfix/Dovecot) | 192.168.10.3 | SMTP 25/587, IMAP 143/993 |
+| SFTP server (OpenSSH) | 192.168.10.4 | Port 22 |
+| DHCP / DNS server (Bind9) | 192.168.10.5 | Address distribution, internal names (`.coworking.local`) |
+| Network printers 1 and 2 | 192.168.40.1, 192.168.40.2 | Shared on the network |
+| Video conferencing system | 192.168.40.3 | Meeting room |
+| Workstations (×20) | 192.168.30.50 – .69 | DHCP reservations, PC-01 to PC-20 |
+| Coworkers' laptops (Wi-Fi) | 192.168.20.100 – .199 | Dynamic DHCP, 4-hour lease |
+
 ### Equipment
 
 - **Router / firewall**: WAN–LAN interface, NAT, blocks unsolicited inbound traffic, DHCP.
