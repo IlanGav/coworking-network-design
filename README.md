@@ -10,7 +10,7 @@ Network architecture for a 100 m² coworking space in central Montpellier, then 
 
 ## Architecture
 
-![Network topology](docs/topology.svg)
+![Network topology](docs/topology.png)
 
 A hierarchical topology: the ISP router (firewall, NAT, DHCP) feeds a core Gigabit switch, which feeds four access switches, one per zone. Each zone has its own /24 subnet so traffic types are separated and easier to secure and troubleshoot.
 
@@ -23,7 +23,7 @@ A hierarchical topology: the ISP router (firewall, NAT, DHCP) feeds a core Gigab
 
 Public address: one fixed IP (79.125.12.46) shared by all private hosts through NAT/PAT.
 
-The diagram above is our draw.io diagram from the design document, redrawn with English labels.
+The diagram comes from our design document, with its labels translated; the draw.io source is in [`docs/topology.drawio`](docs/topology.drawio).
 
 ### Addressing plan per device
 
