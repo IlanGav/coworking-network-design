@@ -1,5 +1,7 @@
 # Coworking space network and servers
 
+> Part of my portfolio: [ilangav.github.io](https://ilangav.github.io/projects/coworking-network.html)
+
 Network architecture for a 100 m² coworking space in central Montpellier, then a working development environment on virtual machines (web server, database server, client). Second-semester project at IUT Montpellier-Sète (SAÉ S2.03, *Installing a networked web development environment*, May–June 2026).
 
 ## The brief
@@ -67,7 +69,9 @@ Ethernet 802.3 and Wi-Fi 802.11 at the link layer; IPv4, TCP (web, file transfer
 
 ## Implementation on virtual machines
 
-We then built a reduced version of the server zone with VirtualBox: Ubuntu virtual machines on a host-only network, one running **Apache with PHP**, one running **MySQL** with the space's equipment database, and a client machine. We checked each service from the client: the Apache test page, a remote connection to the database with DBeaver, and a PHP page listing the equipment stored in MySQL.
+We then built a reduced version of the server zone with VirtualBox: Ubuntu virtual machines on a host-only network, one running **Apache with PHP**, one running **MySQL** with a test database, and a client machine. We checked each service from the client: the Apache test page, a remote connection to the database with DBeaver, and a PHP page that reads the database.
+
+The VMs could not reach each other at first: each one only had VirtualBox's default NAT adapter. I added a second adapter on a host-only network to each VM (web server `192.168.56.101`, database `192.168.56.102`). A Wireshark and tcpdump capture of the web server querying MySQL is in the [write-up on my portfolio](https://ilangav.github.io/projects/coworking-network.html#trace-network).
 
 | Apache answering from the web server VM | Remote connection to the MySQL VM |
 | --- | --- |
@@ -75,7 +79,7 @@ We then built a reduced version of the server zone with VirtualBox: Ubuntu virtu
 
 ## My contribution
 
-Team of four students. We designed the architecture and wrote the design document together, then set up and tested the virtual machines.
+Team of four students. We wrote the design document together; I drew the network diagram. We then set up and tested the virtual machines; I connected them on a host-only network so they could reach each other.
 
 ## What I learned
 
